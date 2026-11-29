@@ -1,0 +1,10 @@
+{
+  "$comment": "Layer 3, applied last. models: shallow-merge a patch into a model by id (cost must be complete when given; a missing id is reported as a warning). aliases: old id -> current model id, the target must exist and the old id must not be a model. retired: ids removed upstream, replacedBy is provider/id and must exist. The alias below is an example; replace or delete it.",
+  "providers": {
+    "anthropic": {
+      "aliases": {
+        "claude-3-5-haiku-latest": "claude-haiku-4-5"
+      }
+    }
+  }
+}

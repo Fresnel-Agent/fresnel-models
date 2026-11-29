@@ -1,0 +1,14 @@
+{
+  "name": "fresnel-models",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Daily-built remote model catalog for Fresnel, served by GitHub Pages",
+  "scripts": {
+    "generate": "bun scripts/generate.ts"
+  },
+  "dependencies": {
+    "@earendil-works/pi-ai": "1.3.0",
+    "typebox": "1.3.27"
+  }
+}

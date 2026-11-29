@@ -1,0 +1,16 @@
+# Draft: entry to append under `updates:` in the main repo's .github/dependabot.yml.
+# Not applied. pi-ai is pinned once in the root package.json catalog (`catalog:`), so a bump
+# touches compat schemas, models.generated and the wire fingerprint. Weekly, pi-ai only,
+# and every bump needs `just check packages/core-models` plus a fingerprint review by a person.
+  - package-ecosystem: bun
+    directory: /
+    target-branch: xeon/foundation
+    schedule:
+      interval: weekly
+    allow:
+      - dependency-name: "@earendil-works/pi-ai"
+    open-pull-requests-limit: 1
+    commit-message:
+      prefix: "deps(pi-ai)"
+    labels:
+      - pi-ai

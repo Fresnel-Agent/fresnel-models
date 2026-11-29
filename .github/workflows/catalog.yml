@@ -1,0 +1,75 @@
+# Daily build of public/catalog.json, published with GitHub Pages.
+#
+# Pages serves an ETag for every file, so a client can send If-None-Match and get 304
+# while the catalog is unchanged.
+#
+# The build job commits only when the catalog content changed. The deploy job then
+# publishes the branch head, which includes that commit. If generate fails, nothing
+# is committed or deployed, and the last published catalog stays live.
+
+name: catalog
+
+on:
+  schedule:
+    - cron: "17 4 * * *" # 04:17 UTC every day
+  workflow_dispatch:
+
+concurrency:
+  group: catalog
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # push the regenerated catalog with GITHUB_TOKEN
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.4.3"
+
+      - run: bun install --frozen-lockfile
+
+      - run: bun run generate
+
+      - name: Commit when the catalog changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/catalog.json public/index.html
+          if git diff --cached --quiet; then
+            echo "catalog unchanged, nothing to commit"
+          else
+            git commit -m "catalog: $(date -u +%Y-%m-%d)"
+            git push
+          fi
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # The build job may have pushed a new commit. Check out the branch head, not
+          # the SHA that started this run, so the new catalog is deployed.
+          ref: ${{ github.ref }}
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+
+      - id: deployment
+        uses: actions/deploy-pages@v4
