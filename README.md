@@ -2,8 +2,7 @@
 
 A daily-built model catalog for Fresnel. A GitHub Actions job merges three sources into one JSON file, `public/catalog.json`, and GitHub Pages serves it. Fresnel clients read this file as their "remote" layer.
 
-> Status: draft. <!-- TODO(T2-C3): replace this paragraph with the post-publication status after the repository is created and Pages is on. -->
-> The repository is not created yet. Creating it, and turning on Pages with the GitHub Actions source, needs the owner's approval.
+> Status: live. GitHub Pages serves the catalog at `https://fresnel-agent.github.io/fresnel-models/catalog.json`. The job runs daily and on manual trigger.
 
 ## Client layers
 
