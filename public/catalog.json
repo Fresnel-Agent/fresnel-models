@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "minClient": 1,
-  "generatedAt": "2026-12-08T15:30:50.160Z",
+  "generatedAt": "2026-12-09T17:56:13.084Z",
   "providers": {
     "amazon-bedrock": {
       "models": [
@@ -14518,24 +14518,6 @@
           "maxTokens": 7372
         },
         {
-          "id": "Undi95/ReMM-SLERP-L2-13B",
-          "name": "ReMM SLERP 13B",
-          "api": "openai-completions",
-          "baseUrl": "https://router.huggingface.co/v1",
-          "reasoning": false,
-          "input": [
-            "text"
-          ],
-          "cost": {
-            "input": 0.3,
-            "output": 0.5,
-            "cacheRead": 0.2,
-            "cacheWrite": 0
-          },
-          "contextWindow": 6144,
-          "maxTokens": 5529
-        },
-        {
           "id": "XiaomiMiMo/MiMo-V2-Flash",
           "name": "MiMo-V2-Flash",
           "api": "openai-completions",
@@ -14650,7 +14632,7 @@
           "cost": {
             "input": 0.14,
             "output": 0.27,
-            "cacheRead": 0.0027,
+            "cacheRead": 0.003,
             "cacheWrite": 0
           },
           "contextWindow": 1048576,
@@ -14674,24 +14656,6 @@
           },
           "contextWindow": 1048576,
           "maxTokens": 131072
-        },
-        {
-          "id": "anthracite-org/magnum-v4-72b",
-          "name": "Magnum v4 72B",
-          "api": "openai-completions",
-          "baseUrl": "https://router.huggingface.co/v1",
-          "reasoning": false,
-          "input": [
-            "text"
-          ],
-          "cost": {
-            "input": 2.5,
-            "output": 5,
-            "cacheRead": 2.5,
-            "cacheWrite": 0
-          },
-          "contextWindow": 32768,
-          "maxTokens": 4096
         },
         {
           "id": "deepseek-ai/DeepSeek-R1",
@@ -15931,9 +15895,9 @@
             "image"
           ],
           "cost": {
-            "input": 0.834,
-            "output": 2.501,
-            "cacheRead": 0.042,
+            "input": 0.7089,
+            "output": 2.12585,
+            "cacheRead": 0.0357,
             "cacheWrite": 0
           },
           "contextWindow": 1048576,
@@ -15950,8 +15914,8 @@
             "image"
           ],
           "cost": {
-            "input": 0.07,
-            "output": 0.281,
+            "input": 0.05,
+            "output": 0.2,
             "cacheRead": 0.003,
             "cacheWrite": 0
           },
@@ -16555,6 +16519,25 @@
             "input": 0.1,
             "output": 0.5,
             "cacheRead": 0.004,
+            "cacheWrite": 0
+          },
+          "contextWindow": 1048576,
+          "maxTokens": 524288
+        },
+        {
+          "id": "muse-ember-1.1",
+          "name": "Muse Ember 1.1",
+          "api": "openai-responses",
+          "baseUrl": "https://api.meta.ai/v1",
+          "reasoning": true,
+          "input": [
+            "text",
+            "image"
+          ],
+          "cost": {
+            "input": 0.07,
+            "output": 0.35,
+            "cacheRead": 0.002,
             "cacheWrite": 0
           },
           "contextWindow": 1048576,
@@ -45975,6 +45958,25 @@
             "xhigh": null,
             "max": null
           }
+        },
+        {
+          "id": "mimo-v2.6-pro-ultraspeed",
+          "name": "MiMo-V2.6-Pro-UltraSpeed",
+          "api": "openai-completions",
+          "baseUrl": "https://token-plan-ams.xiaomimimo.com/v1",
+          "reasoning": true,
+          "input": [
+            "text",
+            "image"
+          ],
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          },
+          "contextWindow": 1048576,
+          "maxTokens": 131072
         }
       ]
     },
@@ -46272,6 +46274,25 @@
             "xhigh": null,
             "max": null
           }
+        },
+        {
+          "id": "mimo-v2.6-pro-ultraspeed",
+          "name": "MiMo-V2.6-Pro-UltraSpeed",
+          "api": "openai-completions",
+          "baseUrl": "https://token-plan-sgp.xiaomimimo.com/v1",
+          "reasoning": true,
+          "input": [
+            "text",
+            "image"
+          ],
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          },
+          "contextWindow": 1048576,
+          "maxTokens": 131072
         }
       ]
     },
