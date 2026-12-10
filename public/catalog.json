@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "minClient": 1,
-  "generatedAt": "2026-12-09T17:56:13.084Z",
+  "generatedAt": "2026-12-10T19:43:23.634Z",
   "providers": {
     "amazon-bedrock": {
       "models": [
@@ -13752,9 +13752,9 @@
             "image"
           ],
           "cost": {
-            "input": 0.13125,
-            "output": 0.525,
-            "cacheRead": 0.013125,
+            "input": 0.12,
+            "output": 0.48,
+            "cacheRead": 0.012,
             "cacheWrite": 0
           },
           "contextWindow": 1048576,
@@ -14440,7 +14440,8 @@
             "cacheWrite": 0
           },
           "contextWindow": 262144,
-          "maxTokens": 131072
+          "maxTokens": 131072,
+          "deprecated": true
         },
         {
           "id": "Qwen/Qwen4-35B-A3B",
@@ -15602,9 +15603,9 @@
             "image"
           ],
           "cost": {
-            "input": 0.253,
-            "output": 8.1,
-            "cacheRead": 0.18,
+            "input": 1,
+            "output": 5,
+            "cacheRead": 0.1,
             "cacheWrite": 0
           },
           "contextWindow": 1048576,
@@ -15656,9 +15657,9 @@
             "text"
           ],
           "cost": {
-            "input": 0.5,
-            "output": 2.2,
-            "cacheRead": 0.1,
+            "input": 0.3,
+            "output": 1.2,
+            "cacheRead": 0.06,
             "cacheWrite": 0
           },
           "contextWindow": 262144,
@@ -15674,9 +15675,9 @@
             "text"
           ],
           "cost": {
-            "input": 0.05,
-            "output": 0.16,
-            "cacheRead": 0.01,
+            "input": 0.025,
+            "output": 0.1,
+            "cacheRead": 0.005,
             "cacheWrite": 0
           },
           "contextWindow": 1048576,
@@ -15895,9 +15896,9 @@
             "image"
           ],
           "cost": {
-            "input": 0.7089,
-            "output": 2.12585,
-            "cacheRead": 0.0357,
+            "input": 0.834,
+            "output": 2.501,
+            "cacheRead": 0.042,
             "cacheWrite": 0
           },
           "contextWindow": 1048576,
@@ -15914,9 +15915,9 @@
             "image"
           ],
           "cost": {
-            "input": 0.05,
-            "output": 0.2,
-            "cacheRead": 0.003,
+            "input": 0.035,
+            "output": 0.1405,
+            "cacheRead": 0.0015,
             "cacheWrite": 0
           },
           "contextWindow": 1048576,
@@ -19087,6 +19088,24 @@
           },
           "contextWindow": 1048576,
           "maxTokens": 1048576
+        },
+        {
+          "id": "thinkingmachines/inkling-2-mini",
+          "name": "Inkling 2 Mini",
+          "api": "openai-completions",
+          "baseUrl": "https://integrate.api.nvidia.com/v1",
+          "reasoning": true,
+          "input": [
+            "text"
+          ],
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          },
+          "contextWindow": 1048576,
+          "maxTokens": 65536
         },
         {
           "id": "thinkingmachines/inkling-2-small",
