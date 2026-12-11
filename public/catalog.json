@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "minClient": 1,
-  "generatedAt": "2026-12-10T19:43:23.634Z",
+  "generatedAt": "2026-12-11T20:54:55.808Z",
   "providers": {
     "amazon-bedrock": {
       "models": [
@@ -8671,6 +8671,25 @@
           "maxTokens": 65536
         },
         {
+          "id": "@cf/cloudflare/clef-2",
+          "name": "Clef 2",
+          "api": "openai-completions",
+          "baseUrl": "https://api.cloudflare.com/client/v4/accounts/{CLOUDFLARE_ACCOUNT_ID}/ai/v1",
+          "reasoning": false,
+          "input": [
+            "text",
+            "image"
+          ],
+          "cost": {
+            "input": 0.24,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          },
+          "contextWindow": 65536,
+          "maxTokens": 65536
+        },
+        {
           "id": "@cf/daily-co/phonellm-mini-alpha-2",
           "name": "PhoneLLM Mini Alpha 2",
           "api": "openai-completions",
@@ -13752,9 +13771,9 @@
             "image"
           ],
           "cost": {
-            "input": 0.12,
-            "output": 0.48,
-            "cacheRead": 0.012,
+            "input": 0.05,
+            "output": 0.12,
+            "cacheRead": 0.04,
             "cacheWrite": 0
           },
           "contextWindow": 1048576,
@@ -14631,9 +14650,9 @@
             "image"
           ],
           "cost": {
-            "input": 0.14,
+            "input": 0.3,
             "output": 0.27,
-            "cacheRead": 0.003,
+            "cacheRead": 0.02,
             "cacheWrite": 0
           },
           "contextWindow": 1048576,
@@ -14980,9 +14999,9 @@
             "image"
           ],
           "cost": {
-            "input": 0.02,
-            "output": 0.2,
-            "cacheRead": 0.001,
+            "input": 0.026,
+            "output": 0.26,
+            "cacheRead": 0.0013,
             "cacheWrite": 0
           },
           "contextWindow": 1048576,
@@ -18475,7 +18494,7 @@
             "cacheRead": 0,
             "cacheWrite": 0
           },
-          "contextWindow": 128000,
+          "contextWindow": 8192,
           "maxTokens": 8192
         },
         {
@@ -20383,6 +20402,25 @@
             "output": 10,
             "cacheRead": 0.1,
             "cacheWrite": 2.5
+          },
+          "contextWindow": 1050000,
+          "maxTokens": 128000
+        },
+        {
+          "id": "gpt-6.3-astra",
+          "name": "GPT-6.3 Astra",
+          "api": "openai-responses",
+          "baseUrl": "https://api.openai.com/v1",
+          "reasoning": true,
+          "input": [
+            "text",
+            "image"
+          ],
+          "cost": {
+            "input": 8,
+            "output": 40,
+            "cacheRead": 0.4,
+            "cacheWrite": 10
           },
           "contextWindow": 1050000,
           "maxTokens": 128000
