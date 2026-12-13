@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "minClient": 1,
-  "generatedAt": "2026-12-12T19:40:35.053Z",
+  "generatedAt": "2026-12-13T19:06:51.731Z",
   "providers": {
     "amazon-bedrock": {
       "models": [
@@ -8671,25 +8671,6 @@
           "maxTokens": 65536
         },
         {
-          "id": "@cf/cloudflare/clef-2",
-          "name": "Clef 2",
-          "api": "openai-completions",
-          "baseUrl": "https://api.cloudflare.com/client/v4/accounts/{CLOUDFLARE_ACCOUNT_ID}/ai/v1",
-          "reasoning": false,
-          "input": [
-            "text",
-            "image"
-          ],
-          "cost": {
-            "input": 0.24,
-            "output": 0,
-            "cacheRead": 0,
-            "cacheWrite": 0
-          },
-          "contextWindow": 65536,
-          "maxTokens": 65536
-        },
-        {
           "id": "@cf/daily-co/phonellm-mini-alpha-2",
           "name": "PhoneLLM Mini Alpha 2",
           "api": "openai-completions",
@@ -13527,9 +13508,9 @@
             "text"
           ],
           "cost": {
-            "input": 0.78,
-            "output": 2.34,
-            "cacheRead": 0.025038,
+            "input": 0.8,
+            "output": 2.4,
+            "cacheRead": 0.02504,
             "cacheWrite": 0
           },
           "contextWindow": 1048576,
@@ -13772,7 +13753,7 @@
           ],
           "cost": {
             "input": 0.12,
-            "output": 0.5,
+            "output": 0.52,
             "cacheRead": 0.03,
             "cacheWrite": 0
           },
@@ -14650,9 +14631,9 @@
             "image"
           ],
           "cost": {
-            "input": 0.3,
-            "output": 0.27,
-            "cacheRead": 0.04,
+            "input": 0.14,
+            "output": 0.28,
+            "cacheRead": 0.0028,
             "cacheWrite": 0
           },
           "contextWindow": 1048576,
@@ -18749,7 +18730,7 @@
             "cacheRead": 0,
             "cacheWrite": 0
           },
-          "contextWindow": 262144,
+          "contextWindow": 131072,
           "maxTokens": 32768
         },
         {
@@ -18909,7 +18890,7 @@
             "cacheRead": 0,
             "cacheWrite": 0
           },
-          "contextWindow": 128000,
+          "contextWindow": 131072,
           "maxTokens": 8192
         },
         {
