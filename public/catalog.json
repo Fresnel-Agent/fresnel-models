@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "minClient": 1,
-  "generatedAt": "2026-12-13T19:06:51.731Z",
+  "generatedAt": "2026-12-14T20:55:06.290Z",
   "providers": {
     "amazon-bedrock": {
       "models": [
@@ -13508,9 +13508,9 @@
             "text"
           ],
           "cost": {
-            "input": 0.8,
-            "output": 2.4,
-            "cacheRead": 0.02504,
+            "input": 0.75,
+            "output": 2.3,
+            "cacheRead": 0.027,
             "cacheWrite": 0
           },
           "contextWindow": 1048576,
@@ -13752,9 +13752,9 @@
             "image"
           ],
           "cost": {
-            "input": 0.12,
-            "output": 0.52,
-            "cacheRead": 0.03,
+            "input": 0.09,
+            "output": 0.45,
+            "cacheRead": 0.0075,
             "cacheWrite": 0
           },
           "contextWindow": 1048576,
@@ -14989,6 +14989,25 @@
           "maxTokens": 384000
         },
         {
+          "id": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+          "name": "DeepSeek V4.1 Flash 1214",
+          "api": "openai-completions",
+          "baseUrl": "https://router.huggingface.co/v1",
+          "reasoning": true,
+          "input": [
+            "text",
+            "image"
+          ],
+          "cost": {
+            "input": 0.018,
+            "output": 0.45,
+            "cacheRead": 0.0135,
+            "cacheWrite": 0
+          },
+          "contextWindow": 1048576,
+          "maxTokens": 384000
+        },
+        {
           "id": "dphn/Dolphin-Mistral-24B-Venice-Edition",
           "name": "Uncensored",
           "api": "openai-completions",
@@ -15361,9 +15380,9 @@
             "image"
           ],
           "cost": {
-            "input": 0.25,
-            "output": 1.1,
-            "cacheRead": 0.03,
+            "input": 0.13,
+            "output": 0.9,
+            "cacheRead": 0.02,
             "cacheWrite": 0
           },
           "contextWindow": 131072,
@@ -16717,6 +16736,25 @@
     "minimax": {
       "models": [
         {
+          "id": "DeepSeek-Flash",
+          "name": "DeepSeek V4.1 Flash 1214",
+          "api": "anthropic-messages",
+          "baseUrl": "https://api.minimax.io/anthropic",
+          "reasoning": true,
+          "input": [
+            "text",
+            "image"
+          ],
+          "cost": {
+            "input": 0.15,
+            "output": 0.6,
+            "cacheRead": 0.003,
+            "cacheWrite": 0
+          },
+          "contextWindow": 1000000,
+          "maxTokens": 393216
+        },
+        {
           "id": "MiniMax-M2",
           "name": "MiniMax-M2",
           "api": "anthropic-messages",
@@ -16884,11 +16922,49 @@
           },
           "contextWindow": 1000000,
           "maxTokens": 262144
+        },
+        {
+          "id": "MiniMax-M4-Highspeed",
+          "name": "MiniMax-M4-Highspeed",
+          "api": "anthropic-messages",
+          "baseUrl": "https://api.minimax.io/anthropic",
+          "reasoning": true,
+          "input": [
+            "text",
+            "image"
+          ],
+          "cost": {
+            "input": 1.6,
+            "output": 6.2,
+            "cacheRead": 0.1,
+            "cacheWrite": 0
+          },
+          "contextWindow": 1000000,
+          "maxTokens": 262144
         }
       ]
     },
     "minimax-cn": {
       "models": [
+        {
+          "id": "DeepSeek-Flash",
+          "name": "DeepSeek V4.1 Flash 1214",
+          "api": "anthropic-messages",
+          "baseUrl": "https://api.minimaxi.com/anthropic",
+          "reasoning": true,
+          "input": [
+            "text",
+            "image"
+          ],
+          "cost": {
+            "input": 0.1498,
+            "output": 0.5993,
+            "cacheRead": 0.003,
+            "cacheWrite": 0
+          },
+          "contextWindow": 1000000,
+          "maxTokens": 393216
+        },
         {
           "id": "MiniMax-M2",
           "name": "MiniMax-M2",
@@ -17053,6 +17129,25 @@
             "input": 0.7491,
             "output": 2.9963,
             "cacheRead": 0.0449,
+            "cacheWrite": 0
+          },
+          "contextWindow": 1000000,
+          "maxTokens": 262144
+        },
+        {
+          "id": "MiniMax-M4-Highspeed",
+          "name": "MiniMax-M4-Highspeed",
+          "api": "anthropic-messages",
+          "baseUrl": "https://api.minimaxi.com/anthropic",
+          "reasoning": true,
+          "input": [
+            "text",
+            "image"
+          ],
+          "cost": {
+            "input": 1.4981,
+            "output": 5.9925,
+            "cacheRead": 0.0899,
             "cacheWrite": 0
           },
           "contextWindow": 1000000,
