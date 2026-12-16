@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "minClient": 1,
-  "generatedAt": "2026-12-16T00:23:47.333Z",
+  "generatedAt": "2026-12-16T15:24:38.137Z",
   "providers": {
     "amazon-bedrock": {
       "models": [
@@ -13566,9 +13566,9 @@
             "text"
           ],
           "cost": {
-            "input": 0.75,
-            "output": 2.3,
-            "cacheRead": 0.025,
+            "input": 0.78,
+            "output": 2.34,
+            "cacheRead": 0.02574,
             "cacheWrite": 0
           },
           "contextWindow": 1048576,
@@ -14761,9 +14761,9 @@
             "image"
           ],
           "cost": {
-            "input": 0.14,
+            "input": 0.3,
             "output": 0.28,
-            "cacheRead": 0.0028,
+            "cacheRead": 0.05,
             "cacheWrite": 0
           },
           "contextWindow": 1048576,
@@ -15941,9 +15941,9 @@
             "text"
           ],
           "cost": {
-            "input": 0.25,
-            "output": 1,
-            "cacheRead": 0.05,
+            "input": 0.125,
+            "output": 0.4,
+            "cacheRead": 0.015,
             "cacheWrite": 0
           },
           "contextWindow": 1048576,
