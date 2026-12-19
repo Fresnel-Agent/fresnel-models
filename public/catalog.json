@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "minClient": 1,
-  "generatedAt": "2026-12-18T10:34:27.685Z",
+  "generatedAt": "2026-12-19T10:03:32.077Z",
   "providers": {
     "amazon-bedrock": {
       "models": [
@@ -11411,8 +11411,7 @@
             "cacheWrite": 0
           },
           "contextWindow": 65536,
-          "maxTokens": 32768,
-          "deprecated": true
+          "maxTokens": 32768
         },
         {
           "id": "gemini-2.5-flash-lite",
@@ -11449,8 +11448,7 @@
             "cacheWrite": 0
           },
           "contextWindow": 8192,
-          "maxTokens": 16384,
-          "deprecated": true
+          "maxTokens": 16384
         },
         {
           "id": "gemini-2.5-pro",
@@ -11487,8 +11485,7 @@
             "cacheWrite": 0
           },
           "contextWindow": 8192,
-          "maxTokens": 16384,
-          "deprecated": true
+          "maxTokens": 16384
         },
         {
           "id": "gemini-3-flash-preview",
@@ -11685,8 +11682,7 @@
             "cacheWrite": 0
           },
           "contextWindow": 8192,
-          "maxTokens": 16384,
-          "deprecated": true
+          "maxTokens": 16384
         },
         {
           "id": "gemini-3.1-pro-preview",
@@ -12003,8 +11999,7 @@
             "cacheWrite": 0
           },
           "contextWindow": 2048,
-          "maxTokens": 1,
-          "deprecated": true
+          "maxTokens": 1
         },
         {
           "id": "gemini-embedding-2",
@@ -12080,6 +12075,25 @@
             "xhigh": null,
             "max": null
           }
+        },
+        {
+          "id": "gemini-helium",
+          "name": "Gemini Helium",
+          "api": "google-generative-ai",
+          "baseUrl": "https://generativelanguage.googleapis.com/v1beta",
+          "reasoning": true,
+          "input": [
+            "text",
+            "image"
+          ],
+          "cost": {
+            "input": 1.5,
+            "output": 7.5,
+            "cacheRead": 0.075,
+            "cacheWrite": 0
+          },
+          "contextWindow": 1048576,
+          "maxTokens": 65536
         },
         {
           "id": "gemini-pro-latest",
@@ -12252,26 +12266,6 @@
           "maxTokens": 128000
         },
         {
-          "id": "claude-opus-4-1@20250805",
-          "name": "Claude Opus 4.1",
-          "api": "google-vertex",
-          "baseUrl": "https://{location}-aiplatform.googleapis.com",
-          "reasoning": true,
-          "input": [
-            "text",
-            "image"
-          ],
-          "cost": {
-            "input": 15,
-            "output": 75,
-            "cacheRead": 1.5,
-            "cacheWrite": 18.75
-          },
-          "contextWindow": 200000,
-          "maxTokens": 32000,
-          "deprecated": true
-        },
-        {
           "id": "claude-opus-4-5@20251101",
           "name": "Claude Opus 4.5",
           "api": "google-vertex",
@@ -12349,26 +12343,6 @@
           "maxTokens": 128000
         },
         {
-          "id": "claude-opus-4@20250514",
-          "name": "Claude Opus 4",
-          "api": "google-vertex",
-          "baseUrl": "https://{location}-aiplatform.googleapis.com",
-          "reasoning": true,
-          "input": [
-            "text",
-            "image"
-          ],
-          "cost": {
-            "input": 15,
-            "output": 75,
-            "cacheRead": 1.5,
-            "cacheWrite": 18.75
-          },
-          "contextWindow": 200000,
-          "maxTokens": 32000,
-          "deprecated": true
-        },
-        {
           "id": "claude-opus-5-5@default",
           "name": "Claude Opus 5.5",
           "api": "google-vertex",
@@ -12424,26 +12398,6 @@
           },
           "contextWindow": 1000000,
           "maxTokens": 128000
-        },
-        {
-          "id": "claude-sonnet-4@20250514",
-          "name": "Claude Sonnet 4",
-          "api": "google-vertex",
-          "baseUrl": "https://{location}-aiplatform.googleapis.com",
-          "reasoning": true,
-          "input": [
-            "text",
-            "image"
-          ],
-          "cost": {
-            "input": 3,
-            "output": 15,
-            "cacheRead": 0.3,
-            "cacheWrite": 3.75
-          },
-          "contextWindow": 200000,
-          "maxTokens": 64000,
-          "deprecated": true
         },
         {
           "id": "claude-sonnet-5-5@default",
@@ -14572,26 +14526,6 @@
           }
         },
         {
-          "id": "Qwen/Qwen3.8-Flash-Next",
-          "name": "Qwen3.8 Flash Next",
-          "api": "openai-completions",
-          "baseUrl": "https://router.huggingface.co/v1",
-          "reasoning": true,
-          "input": [
-            "text",
-            "image"
-          ],
-          "cost": {
-            "input": 0.15,
-            "output": 0.5,
-            "cacheRead": 0.03,
-            "cacheWrite": 0
-          },
-          "contextWindow": 262144,
-          "maxTokens": 131072,
-          "deprecated": true
-        },
-        {
           "id": "Qwen/Qwen4-35B-A3B",
           "name": "Qwen4 35B-A3B",
           "api": "openai-completions",
@@ -15530,9 +15464,9 @@
             "image"
           ],
           "cost": {
-            "input": 0.13,
-            "output": 0.9,
-            "cacheRead": 0.02,
+            "input": 0.3,
+            "output": 1.2,
+            "cacheRead": 0.04,
             "cacheWrite": 0
           },
           "contextWindow": 131072,
@@ -15589,6 +15523,44 @@
             "input": 0.7,
             "output": 2.1,
             "cacheRead": 0.07,
+            "cacheWrite": 0
+          },
+          "contextWindow": 1048576,
+          "maxTokens": 262144
+        },
+        {
+          "id": "mistralai/NemoChonk-Flash-422B-A24B-Preview",
+          "name": "Mistral 5 Flash",
+          "api": "openai-completions",
+          "baseUrl": "https://router.huggingface.co/v1",
+          "reasoning": true,
+          "input": [
+            "text",
+            "image"
+          ],
+          "cost": {
+            "input": 0.105,
+            "output": 0.3,
+            "cacheRead": 0.0125,
+            "cacheWrite": 0
+          },
+          "contextWindow": 1048576,
+          "maxTokens": 262144
+        },
+        {
+          "id": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
+          "name": "Mistral 5 Nano",
+          "api": "openai-completions",
+          "baseUrl": "https://router.huggingface.co/v1",
+          "reasoning": true,
+          "input": [
+            "text",
+            "image"
+          ],
+          "cost": {
+            "input": 0.0525,
+            "output": 0.15,
+            "cacheRead": 0.00625,
             "cacheWrite": 0
           },
           "contextWindow": 1048576,
@@ -15849,7 +15821,7 @@
             "cacheRead": 0.005,
             "cacheWrite": 0
           },
-          "contextWindow": 1048576,
+          "contextWindow": 262144,
           "maxTokens": 262144
         },
         {
@@ -17703,7 +17675,7 @@
             "cacheWrite": 0
           },
           "contextWindow": 1048576,
-          "maxTokens": 262144
+          "maxTokens": 256000
         },
         {
           "id": "mistral-5-nano",
@@ -17722,7 +17694,7 @@
             "cacheWrite": 0
           },
           "contextWindow": 1048576,
-          "maxTokens": 262144
+          "maxTokens": 256000
         },
         {
           "id": "mistral-embed",
