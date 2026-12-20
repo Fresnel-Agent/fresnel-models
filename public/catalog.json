@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "minClient": 1,
-  "generatedAt": "2026-12-19T10:03:32.077Z",
+  "generatedAt": "2026-12-20T10:09:54.842Z",
   "providers": {
     "amazon-bedrock": {
       "models": [
@@ -8709,25 +8709,6 @@
           "maxTokens": 128000
         },
         {
-          "id": "@cf/cloudflare/clairic-flash",
-          "name": "Clairic Flash",
-          "api": "openai-completions",
-          "baseUrl": "https://api.cloudflare.com/client/v4/accounts/{CLOUDFLARE_ACCOUNT_ID}/ai/v1",
-          "reasoning": false,
-          "input": [
-            "text",
-            "image"
-          ],
-          "cost": {
-            "input": 0.1,
-            "output": 0,
-            "cacheRead": 0,
-            "cacheWrite": 0
-          },
-          "contextWindow": 65536,
-          "maxTokens": 65536
-        },
-        {
           "id": "@cf/daily-co/phonellm-mini-alpha-2",
           "name": "PhoneLLM Mini Alpha 2",
           "api": "openai-completions",
@@ -11411,7 +11392,8 @@
             "cacheWrite": 0
           },
           "contextWindow": 65536,
-          "maxTokens": 32768
+          "maxTokens": 32768,
+          "deprecated": true
         },
         {
           "id": "gemini-2.5-flash-lite",
@@ -11671,7 +11653,7 @@
           "name": "Gemini 3.1 Flash TTS Preview",
           "api": "google-generative-ai",
           "baseUrl": "https://generativelanguage.googleapis.com/v1beta",
-          "reasoning": true,
+          "reasoning": false,
           "input": [
             "text"
           ],
@@ -14713,9 +14695,9 @@
             "image"
           ],
           "cost": {
-            "input": 0.35,
+            "input": 0.14,
             "output": 0.28,
-            "cacheRead": 0.06,
+            "cacheRead": 0.0028,
             "cacheWrite": 0
           },
           "contextWindow": 1048576,
@@ -15452,6 +15434,25 @@
           },
           "contextWindow": 163840,
           "maxTokens": 163840
+        },
+        {
+          "id": "meta-models/Muse-Glimmer-1.5-30B",
+          "name": "Muse Glimmer 1.5",
+          "api": "openai-completions",
+          "baseUrl": "https://router.huggingface.co/v1",
+          "reasoning": true,
+          "input": [
+            "text",
+            "image"
+          ],
+          "cost": {
+            "input": 0.3,
+            "output": 1.2,
+            "cacheRead": 0.04,
+            "cacheWrite": 0
+          },
+          "contextWindow": 1048576,
+          "maxTokens": 1048576
         },
         {
           "id": "meta-models/Muse-Glimmer-30B",
@@ -18715,25 +18716,6 @@
           }
         },
         {
-          "id": "google/google-paligemma",
-          "name": "paligemma",
-          "api": "openai-completions",
-          "baseUrl": "https://integrate.api.nvidia.com/v1",
-          "reasoning": false,
-          "input": [
-            "text",
-            "image"
-          ],
-          "cost": {
-            "input": 0,
-            "output": 0,
-            "cacheRead": 0,
-            "cacheWrite": 0
-          },
-          "contextWindow": 8192,
-          "maxTokens": 8192
-        },
-        {
           "id": "meta/llama-3.2-11b-vision-instruct",
           "name": "Llama 3.2 11b Vision Instruct",
           "api": "openai-completions",
@@ -18904,24 +18886,6 @@
           },
           "contextWindow": 1048576,
           "maxTokens": 65536
-        },
-        {
-          "id": "nvidia/bevformer",
-          "name": "bevformer",
-          "api": "openai-completions",
-          "baseUrl": "https://integrate.api.nvidia.com/v1",
-          "reasoning": false,
-          "input": [
-            "text"
-          ],
-          "cost": {
-            "input": 0,
-            "output": 0,
-            "cacheRead": 0,
-            "cacheWrite": 0
-          },
-          "contextWindow": 128000,
-          "maxTokens": 8192
         },
         {
           "id": "nvidia/cosmos-reason2-8b",
@@ -19182,42 +19146,6 @@
           "maxTokens": 4096
         },
         {
-          "id": "nvidia/sparsedrive",
-          "name": "sparsedrive",
-          "api": "openai-completions",
-          "baseUrl": "https://integrate.api.nvidia.com/v1",
-          "reasoning": false,
-          "input": [
-            "text"
-          ],
-          "cost": {
-            "input": 0,
-            "output": 0,
-            "cacheRead": 0,
-            "cacheWrite": 0
-          },
-          "contextWindow": 128000,
-          "maxTokens": 8192
-        },
-        {
-          "id": "nvidia/streampetr",
-          "name": "streampetr",
-          "api": "openai-completions",
-          "baseUrl": "https://integrate.api.nvidia.com/v1",
-          "reasoning": false,
-          "input": [
-            "text"
-          ],
-          "cost": {
-            "input": 0,
-            "output": 0,
-            "cacheRead": 0,
-            "cacheWrite": 0
-          },
-          "contextWindow": 128000,
-          "maxTokens": 8192
-        },
-        {
           "id": "openai/gpt-oss-20b",
           "name": "GPT OSS 20B",
           "api": "openai-completions",
@@ -19242,24 +19170,6 @@
             "supportsLongCacheRetention": false,
             "supportsStrictMode": false
           }
-        },
-        {
-          "id": "openai/whisper-large-v3",
-          "name": "Whisper Large v3",
-          "api": "openai-completions",
-          "baseUrl": "https://integrate.api.nvidia.com/v1",
-          "reasoning": false,
-          "input": [
-            "text"
-          ],
-          "cost": {
-            "input": 0,
-            "output": 0,
-            "cacheRead": 0,
-            "cacheWrite": 0
-          },
-          "contextWindow": 448,
-          "maxTokens": 448
         },
         {
           "id": "poolside/laguna-xs-2.1",
