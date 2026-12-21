@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "minClient": 1,
-  "generatedAt": "2026-12-20T10:09:54.842Z",
+  "generatedAt": "2026-12-21T11:50:37.334Z",
   "providers": {
     "amazon-bedrock": {
       "models": [
@@ -13520,9 +13520,9 @@
             "text"
           ],
           "cost": {
-            "input": 0.78,
-            "output": 2.34,
-            "cacheRead": 0.02574,
+            "input": 0.9,
+            "output": 2.7,
+            "cacheRead": 0.0297,
             "cacheWrite": 0
           },
           "contextWindow": 1048576,
@@ -13861,6 +13861,24 @@
           },
           "contextWindow": 131072,
           "maxTokens": 117964
+        },
+        {
+          "id": "PrimeIntellect/INTELLECT-4",
+          "name": "INTELLECT-4",
+          "api": "openai-completions",
+          "baseUrl": "https://router.huggingface.co/v1",
+          "reasoning": true,
+          "input": [
+            "text"
+          ],
+          "cost": {
+            "input": 0.1,
+            "output": 0.4,
+            "cacheRead": 0.01,
+            "cacheWrite": 0
+          },
+          "contextWindow": 1048576,
+          "maxTokens": 131072
         },
         {
           "id": "Qwen/Qwen2.5-72B-Instruct",
@@ -15239,45 +15257,6 @@
           },
           "contextWindow": 131072,
           "maxTokens": 117964
-        },
-        {
-          "id": "inclusionAI/Ling-3.0-flash",
-          "name": "Ling 3.0 Flash",
-          "api": "openai-completions",
-          "baseUrl": "https://router.huggingface.co/v1",
-          "reasoning": true,
-          "input": [
-            "text"
-          ],
-          "cost": {
-            "input": 0.06,
-            "output": 0.18,
-            "cacheRead": 0.012,
-            "cacheWrite": 0
-          },
-          "contextWindow": 131072,
-          "maxTokens": 32768,
-          "deprecated": true
-        },
-        {
-          "id": "inclusionAI/Ling-3.0-flash-VL",
-          "name": "Ling 3.0 Flash VL",
-          "api": "openai-completions",
-          "baseUrl": "https://router.huggingface.co/v1",
-          "reasoning": true,
-          "input": [
-            "text",
-            "image"
-          ],
-          "cost": {
-            "input": 0.06,
-            "output": 0.18,
-            "cacheRead": 0.012,
-            "cacheWrite": 0
-          },
-          "contextWindow": 131072,
-          "maxTokens": 32768,
-          "deprecated": true
         },
         {
           "id": "inclusionAI/LingSante-3.1-air-VL",
