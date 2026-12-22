@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "minClient": 1,
-  "generatedAt": "2026-12-21T11:50:37.334Z",
+  "generatedAt": "2026-12-22T11:39:01.862Z",
   "providers": {
     "amazon-bedrock": {
       "models": [
@@ -4741,6 +4741,25 @@
           }
         },
         {
+          "id": "claude-opus-5-6",
+          "name": "Claude Opus 5.6",
+          "api": "anthropic-messages",
+          "baseUrl": "https://api.anthropic.com",
+          "reasoning": true,
+          "input": [
+            "text",
+            "image"
+          ],
+          "cost": {
+            "input": 4,
+            "output": 20,
+            "cacheRead": 0.2,
+            "cacheWrite": 5
+          },
+          "contextWindow": 1000000,
+          "maxTokens": 128000
+        },
+        {
           "id": "claude-sonnet-4-5",
           "name": "Claude Sonnet 4.5 (latest)",
           "api": "anthropic-messages",
@@ -4892,6 +4911,25 @@
             "short": 300,
             "long": 3600
           }
+        },
+        {
+          "id": "claude-sonnet-5-6",
+          "name": "Claude Sonnet 5.6",
+          "api": "anthropic-messages",
+          "baseUrl": "https://api.anthropic.com",
+          "reasoning": true,
+          "input": [
+            "text",
+            "image"
+          ],
+          "cost": {
+            "input": 2,
+            "output": 10,
+            "cacheRead": 0.1,
+            "cacheWrite": 2.5
+          },
+          "contextWindow": 1000000,
+          "maxTokens": 128000
         }
       ],
       "aliases": {
@@ -8718,8 +8756,8 @@
             "text"
           ],
           "cost": {
-            "input": 0.06,
-            "output": 0.24,
+            "input": 0.0011,
+            "output": 0.0011,
             "cacheRead": 0,
             "cacheWrite": 0
           },
@@ -8979,6 +9017,24 @@
           },
           "contextWindow": 131072,
           "maxTokens": 131072
+        },
+        {
+          "id": "@cf/mistral/mistral-7b-instruct-v0.2-lora",
+          "name": "Mistral 7B Instruct V0.2 Lora",
+          "api": "openai-completions",
+          "baseUrl": "https://api.cloudflare.com/client/v4/accounts/{CLOUDFLARE_ACCOUNT_ID}/ai/v1",
+          "reasoning": false,
+          "input": [
+            "text"
+          ],
+          "cost": {
+            "input": 0,
+            "output": 0.0001,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          },
+          "contextWindow": 15000,
+          "maxTokens": 15000
         },
         {
           "id": "@cf/mistralai/mistral-small-3.1-24b-instruct",
@@ -12344,6 +12400,25 @@
           "maxTokens": 128000
         },
         {
+          "id": "claude-opus-5-6@default",
+          "name": "Claude Opus 5.6",
+          "api": "google-vertex",
+          "baseUrl": "https://{location}-aiplatform.googleapis.com",
+          "reasoning": true,
+          "input": [
+            "text",
+            "image"
+          ],
+          "cost": {
+            "input": 4,
+            "output": 20,
+            "cacheRead": 0.2,
+            "cacheWrite": 5
+          },
+          "contextWindow": 1000000,
+          "maxTokens": 128000
+        },
+        {
           "id": "claude-opus-5@default",
           "name": "Claude Opus 5",
           "api": "google-vertex",
@@ -12384,6 +12459,25 @@
         {
           "id": "claude-sonnet-5-5@default",
           "name": "Claude Sonnet 5.5",
+          "api": "google-vertex",
+          "baseUrl": "https://{location}-aiplatform.googleapis.com",
+          "reasoning": true,
+          "input": [
+            "text",
+            "image"
+          ],
+          "cost": {
+            "input": 2,
+            "output": 10,
+            "cacheRead": 0.1,
+            "cacheWrite": 2.5
+          },
+          "contextWindow": 1000000,
+          "maxTokens": 128000
+        },
+        {
+          "id": "claude-sonnet-5-6@default",
+          "name": "Claude Sonnet 5.6",
           "api": "google-vertex",
           "baseUrl": "https://{location}-aiplatform.googleapis.com",
           "reasoning": true,
@@ -13522,7 +13616,7 @@
           "cost": {
             "input": 0.9,
             "output": 2.7,
-            "cacheRead": 0.0297,
+            "cacheRead": 0.03,
             "cacheWrite": 0
           },
           "contextWindow": 1048576,
@@ -14713,9 +14807,9 @@
             "image"
           ],
           "cost": {
-            "input": 0.14,
-            "output": 0.28,
-            "cacheRead": 0.0028,
+            "input": 0.25,
+            "output": 0.8,
+            "cacheRead": 0.05,
             "cacheWrite": 0
           },
           "contextWindow": 1048576,
@@ -15099,8 +15193,8 @@
             "text"
           ],
           "cost": {
-            "input": 0.2,
-            "output": 0.9,
+            "input": 0.1,
+            "output": 0.45,
             "cacheRead": 0,
             "cacheWrite": 0
           },
@@ -16036,9 +16130,9 @@
             "image"
           ],
           "cost": {
-            "input": 0.035,
-            "output": 0.1405,
-            "cacheRead": 0.0015,
+            "input": 0.0195,
+            "output": 0.07175,
+            "cacheRead": 0.001025,
             "cacheWrite": 0
           },
           "contextWindow": 1048576,
@@ -46606,7 +46700,7 @@
             "cacheRead": 0.11,
             "cacheWrite": 0
           },
-          "contextWindow": 64000,
+          "contextWindow": 65536,
           "maxTokens": 16384
         },
         {
