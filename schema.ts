@@ -76,6 +76,7 @@ const fileShape = Type.Object({
   schemaVersion: Type.Integer({ minimum: 1 }),
   minClient: Type.Integer({ minimum: 0 }),
   generatedAt: Type.String({ minLength: 1, maxLength: 40 }),
+  modelDataAt: Type.Optional(Type.String({ minLength: 1, maxLength: 40 })),
   providers: Type.Record(Type.String({ pattern: "^[a-z0-9][a-z0-9._-]{0,63}$" }), providerShape),
 });
 
@@ -131,6 +132,8 @@ export interface RemoteCatalogFile {
   readonly minClient: number;
   /** ISO 8601 build time */
   readonly generatedAt: string;
+  /** ISO 8601 time of the pi-ai model data behind this file. A client with newer data keeps its own values */
+  readonly modelDataAt?: string;
   /** provider id -> that provider's models */
   readonly providers: Readonly<Record<string, RemoteCatalogProvider>>;
 }

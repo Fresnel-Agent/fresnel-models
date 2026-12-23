@@ -3,9 +3,12 @@
 # Pages serves an ETag for every file, so a client can send If-None-Match and get 304
 # while the catalog is unchanged.
 #
-# The build job commits only when the catalog content changed. The deploy job then
-# publishes the branch head, which includes that commit. If generate fails, nothing
-# is committed or deployed, and the last published catalog stays live.
+#   build    takes the newest pi-ai, builds and checks the catalog. It runs third-party code, so its token is read-only.
+#   publish  commits the result when it changed.
+#   deploy   publishes the branch head and checks that the live file is the committed one.
+#   report   lists held models in an issue, and opens an issue when any job above failed.
+#
+# If build fails, nothing is committed or deployed, and the last published catalog stays live.
 
 name: catalog
 
@@ -13,32 +16,68 @@ on:
   schedule:
     - cron: "17 4 * * *" # 04:17 UTC every day
   workflow_dispatch:
+    inputs:
+      allow_loss:
+        description: Accept a provider losing more than 20% of its models at once
+        type: boolean
+        default: false
 
 concurrency:
   group: catalog
   cancel-in-progress: false
 
+permissions:
+  contents: read
+
 jobs:
   build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.4.3"
+
+      - run: bun install --frozen-lockfile --ignore-scripts
+
+      - run: bun add --exact --ignore-scripts @earendil-works/pi-ai@latest
+
+      - run: bun run generate
+        env:
+          ALLOW_LOSS: ${{ inputs.allow_loss && '1' || '' }}
+
+      - run: bun run check-clients
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: catalog
+          path: |
+            package.json
+            bun.lock
+            state.json
+            report.json
+            public
+
+  publish:
+    needs: build
     runs-on: ubuntu-latest
     permissions:
       contents: write # push the regenerated catalog with GITHUB_TOKEN
     steps:
       - uses: actions/checkout@v4
 
-      - uses: oven-sh/setup-bun@v2
+      - uses: actions/download-artifact@v4
         with:
-          bun-version: "1.4.3"
-
-      - run: bun install --frozen-lockfile
-
-      - run: bun run generate
+          name: catalog
 
       - name: Commit when the catalog changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/catalog.json public/index.html
+          git add package.json bun.lock state.json public
           if git diff --cached --quiet; then
             echo "catalog unchanged, nothing to commit"
           else
@@ -47,9 +86,10 @@ jobs:
           fi
 
   deploy:
-    needs: build
+    needs: publish
     runs-on: ubuntu-latest
     permissions:
+      contents: read
       pages: write
       id-token: write
     environment:
@@ -61,7 +101,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          # The build job may have pushed a new commit. Check out the branch head, not
+          # The publish job may have pushed a new commit. Check out the branch head, not
           # the SHA that started this run, so the new catalog is deployed.
           ref: ${{ github.ref }}
 
@@ -73,3 +113,50 @@ jobs:
 
       - id: deployment
         uses: actions/deploy-pages@v4
+
+      - name: The live file is the committed one
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          for _ in $(seq 1 20); do
+            curl -fsS "${PAGE_URL}catalog.json?run=${GITHUB_RUN_ID}" -o live.json && cmp -s live.json public/catalog.json && exit 0
+            sleep 15
+          done
+          echo "the live catalog still differs from the committed one" >&2
+          exit 1
+
+  report:
+    needs: [build, publish, deploy]
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.4.3"
+
+      - run: bun install --frozen-lockfile --ignore-scripts
+
+      - if: needs.build.result == 'success'
+        uses: actions/download-artifact@v4
+        with:
+          name: catalog
+          path: built
+
+      - if: needs.build.result == 'success'
+        run: |
+          cp built/report.json report.json
+          bun scripts/report.ts held
+
+      - if: contains(needs.*.result, 'failure')
+        run: bun scripts/report.ts failed "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+
+      - if: needs.deploy.result == 'success'
+        run: bun scripts/report.ts recovered

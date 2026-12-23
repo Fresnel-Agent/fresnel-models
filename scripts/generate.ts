@@ -1,14 +1,17 @@
 // Builds public/catalog.json, the remote model catalog file (format: ../schema.ts).
 // Three layers, applied in order. A later layer replaces an earlier one per model id:
-//   1. pi-ai bundled chat models
-//   2. models.dev models that pi-ai does not list, for providers whose bundled models
-//      all share one protocol (`api`) and one base URL
+//   1. pi-ai bundled chat models. pi-ai owns the request settings (protocol, compat, thinking levels, cache life)
+//   2. models.dev: deprecation flags for every model, and models that pi-ai does not list, for
+//      providers whose bundled models all share one protocol (`api`) and one base URL
 //   3. overrides.json: model patches, aliases, retired ids
+// A models.dev model whose request settings nobody has confirmed is held: it is not published, and
+// report.json lists it so the workflow can open an issue. An entry in overrides.json releases it.
+// A model that both sources dropped stays listed as deprecated for GONE_DAYS (dates in state.json).
 // Run from the repo root: `bun run generate`
 
 import { join } from "node:path";
 import type { Api, Model } from "@earendil-works/pi-ai";
-import { builtinModels } from "@earendil-works/pi-ai/providers/all";
+import { builtinModels, getBuiltinModelDataGeneratedAt } from "@earendil-works/pi-ai/providers/all";
 import { type Static, Type } from "typebox";
 import { Value } from "typebox/value";
 import {
@@ -28,7 +31,17 @@ const CATALOG_PATH = join(ROOT, "public", "catalog.json");
 const INDEX_PATH = join(ROOT, "public", "index.html");
 const OVERRIDES_PATH = join(ROOT, "overrides.json");
 const PI_AI_PACKAGE_PATH = join(ROOT, "node_modules", "@earendil-works", "pi-ai", "package.json");
-const MODELS_DEV_URL = "https://models.dev/api.json";
+const STATE_PATH = join(ROOT, "state.json");
+const REPORT_PATH = join(ROOT, "report.json");
+const MODELS_DEV_URL = process.env["MODELS_DEV_URL"] ?? "https://models.dev/api.json";
+
+/** Days a model that both sources dropped stays listed as deprecated */
+const GONE_DAYS = 30;
+/** The run fails when one provider loses more than this share of its models at once */
+const MAX_LOSS = 0.2;
+/** Providers with fewer models than this are not checked for loss */
+const LOSS_MIN_MODELS = 10;
+const DAY_MS = 86_400_000;
 
 const INDEX_HTML = `<!doctype html>
 <meta charset="utf-8">
@@ -45,7 +58,14 @@ const DevModelShape = Type.Object({
   name: Type.String(),
   reasoning: Type.Optional(Type.Boolean()),
   status: Type.Optional(Type.String()),
-  modalities: Type.Optional(Type.Object({ input: Type.Array(Type.String()) })),
+  tool_call: Type.Optional(Type.Boolean()),
+  release_date: Type.Optional(Type.String()),
+  modalities: Type.Optional(
+    Type.Object({
+      input: Type.Array(Type.String()),
+      output: Type.Optional(Type.Array(Type.String())),
+    }),
+  ),
   cost: Type.Object({
     input: Type.Number({ minimum: 0 }),
     output: Type.Number({ minimum: 0 }),
@@ -77,13 +97,26 @@ const OverridesShape = Type.Object({
   ),
 });
 
+/** When a model was first missing from both sources, by `provider/id` */
+const StateShape = Type.Object({ gone: Type.Record(Type.String(), Type.String()) });
+
+/** A model that is out but not published because its request settings are not confirmed */
+export interface HeldModel {
+  readonly ref: string;
+  readonly name: string;
+  readonly released: string | null;
+  readonly reason: "settings" | "protocol";
+}
+
 type DevModel = Static<typeof DevModelShape>;
 type ModelMap = Map<string, RemoteCatalogModel>;
 
 interface Stats {
   bundled: number;
   added: number;
-  skipped: { mixedProtocol: number; incomplete: number };
+  held: number;
+  gone: number;
+  incomplete: number;
   patches: number;
   aliases: number;
   retired: number;
@@ -151,13 +184,31 @@ function fromModelsDev(id: string, raw: DevModel, api: string, baseUrl: string |
     cost: {
       input: raw.cost.input,
       output: raw.cost.output,
-      cacheRead: raw.cost.cache_read ?? 0,
-      cacheWrite: raw.cost.cache_write ?? 0,
+      // No published cache price means no known discount, so cached tokens count at the input price
+      cacheRead: raw.cost.cache_read ?? raw.cost.input,
+      cacheWrite: raw.cost.cache_write ?? raw.cost.input,
     },
     contextWindow: raw.limit.context,
     maxTokens: raw.limit.output,
     ...(raw.status === "deprecated" ? { deprecated: true } : {}),
   };
+}
+
+/** Fresnel is an agent: a model has to write text and call tools */
+function isAgentChat(raw: DevModel): boolean {
+  return (raw.modalities?.output ?? ["text"]).includes("text") && raw.tool_call !== false;
+}
+
+function hasSettings(model: RemoteCatalogModel): boolean {
+  return model.compat !== undefined || model.thinkingLevelMap !== undefined;
+}
+
+async function readGone(): Promise<Map<string, string>> {
+  const file = Bun.file(STATE_PATH);
+  if (!(await file.exists())) return new Map();
+  const parsed: unknown = JSON.parse(await file.text());
+  if (!Value.Check(StateShape, parsed)) throw new Error("state.json is invalid");
+  return new Map(Object.entries(parsed.gone));
 }
 
 async function fetchModelsDev(): Promise<unknown> {
@@ -171,6 +222,7 @@ function contentKey(file: RemoteCatalogFile): string {
   return JSON.stringify({
     schemaVersion: file.schemaVersion,
     minClient: file.minClient,
+    modelDataAt: file.modelDataAt,
     providers: file.providers,
   });
 }
@@ -194,7 +246,9 @@ async function main(): Promise<void> {
   const stats: Stats = {
     bundled: 0,
     added: 0,
-    skipped: { mixedProtocol: 0, incomplete: 0 },
+    held: 0,
+    gone: 0,
+    incomplete: 0,
     patches: 0,
     aliases: 0,
     retired: 0,
@@ -209,26 +263,54 @@ async function main(): Promise<void> {
     stats.bundled++;
   }
 
-  // Layer 2: models.dev additions
+  const overridesRoot: unknown = JSON.parse(await Bun.file(OVERRIDES_PATH).text());
+  if (!Value.Check(OverridesShape, overridesRoot)) {
+    const issues = [...Value.Errors(OverridesShape, overridesRoot)].map((e) => `${e.instancePath} ${e.message}`);
+    throw new Error(`overrides.json is invalid:\n  ${issues.join("\n  ")}`);
+  }
+
+  // Layer 2: models.dev flags and additions
+  const held: HeldModel[] = [];
+  const notChat = new Set<string>();
   const devRoot: unknown = await fetchModelsDev();
   if (!Value.Check(DevRootShape, devRoot)) throw new Error("models.dev: top level is not an object");
   for (const [providerId, models] of sortedEntries(catalog)) {
     const devProvider: unknown = devRoot[providerId];
     if (!Value.Check(DevProviderShape, devProvider)) continue;
-    const ownIds = new Set(models.keys());
-    const candidates = Object.entries(devProvider.models).filter(([id]) => !ownIds.has(id));
-    if (candidates.length === 0) continue;
     const own = [...models.values()];
-    const apis = new Set(own.map((model) => model.api));
-    const bases = new Set(own.map((model) => model.baseUrl ?? ""));
     const [first] = own;
-    if (!first || apis.size !== 1 || bases.size !== 1) {
-      stats.skipped.mixedProtocol += candidates.length;
-      continue;
-    }
-    for (const [id, raw] of candidates) {
+    if (!first) continue;
+    const oneProtocol =
+      new Set(own.map((model) => model.api)).size === 1 && new Set(own.map((model) => model.baseUrl ?? "")).size === 1;
+    // Where pi-ai gives its reasoning models settings, a reasoning model without them is not usable yet
+    const needsSettings = own.some((model) => model.reasoning && hasSettings(model));
+    const confirmed = overridesRoot.providers?.[providerId]?.models ?? {};
+    for (const [id, raw] of Object.entries(devProvider.models)) {
+      const listedModel = models.get(id);
       if (!Value.Check(DevModelShape, raw)) {
-        stats.skipped.incomplete++;
+        if (!listedModel) stats.incomplete++;
+        continue;
+      }
+      if (listedModel) {
+        if (raw.status === "deprecated") models.set(id, { ...listedModel, deprecated: true });
+        continue;
+      }
+      if (!isAgentChat(raw)) {
+        notChat.add(`${providerId}/${id}`);
+        continue;
+      }
+      const entry = confirmed[id];
+      const reason =
+        !oneProtocol && entry?.api === undefined
+          ? "protocol"
+          : needsSettings && raw.reasoning === true && entry === undefined
+            ? "settings"
+            : null;
+      if (reason !== null) {
+        if (raw.status !== "deprecated") {
+          held.push({ ref: `${providerId}/${id}`, name: raw.name, released: raw.release_date ?? null, reason });
+          stats.held++;
+        }
         continue;
       }
       models.set(id, fromModelsDev(id, raw, first.api, first.baseUrl));
@@ -236,12 +318,35 @@ async function main(): Promise<void> {
     }
   }
 
-  // Layer 3: overrides.json
-  const overridesRoot: unknown = JSON.parse(await Bun.file(OVERRIDES_PATH).text());
-  if (!Value.Check(OverridesShape, overridesRoot)) {
-    const issues = [...Value.Errors(OverridesShape, overridesRoot)].map((e) => `${e.instancePath} ${e.message}`);
-    throw new Error(`overrides.json is invalid:\n  ${issues.join("\n  ")}`);
+  // Models published before that no source lists any more: deprecated first, removed after GONE_DAYS
+  const previous = await readPrevious();
+  const goneBefore = await readGone();
+  const gone = new Map<string, string>();
+  const heldRefs = new Set(held.map((model) => model.ref));
+  const today = new Date().toISOString().slice(0, 10);
+  for (const [providerId, provider] of Object.entries(previous?.providers ?? {})) {
+    const models = catalog.get(providerId);
+    if (!models) {
+      errors.push(`provider ${providerId} disappeared (${provider.models.length} models)`);
+      continue;
+    }
+    let lost = 0;
+    for (const model of provider.models) {
+      const ref = `${providerId}/${model.id}`;
+      if (models.has(model.id) || heldRefs.has(ref) || notChat.has(ref)) continue;
+      const since = goneBefore.get(ref);
+      if (since === undefined) lost++;
+      else if (Date.parse(today) - Date.parse(since) >= GONE_DAYS * DAY_MS) continue;
+      gone.set(ref, since ?? today);
+      models.set(model.id, { ...model, deprecated: true });
+      stats.gone++;
+    }
+    if (provider.models.length >= LOSS_MIN_MODELS && lost > provider.models.length * MAX_LOSS && process.env["ALLOW_LOSS"] !== "1") {
+      errors.push(`${providerId} lost ${lost} of ${provider.models.length} models at once (ALLOW_LOSS=1 accepts it)`);
+    }
   }
+
+  // Layer 3: overrides.json
   const aliases = new Map<string, Record<string, string>>();
   const retired = new Map<string, RemoteCatalogRetired[]>();
   for (const [providerId, entry] of Object.entries(overridesRoot.providers ?? {})) {
@@ -291,10 +396,12 @@ async function main(): Promise<void> {
         : {}),
     };
   }
+  const modelDataAt = getBuiltinModelDataGeneratedAt();
   const file: RemoteCatalogFile = {
     schemaVersion: MODEL_CATALOG_SCHEMA_VERSION,
     minClient: MODEL_CATALOG_MIN_CLIENT,
     generatedAt: new Date().toISOString(),
+    ...(modelDataAt === undefined ? {} : { modelDataAt: new Date(modelDataAt).toISOString() }),
     providers,
   };
 
@@ -330,9 +437,11 @@ async function main(): Promise<void> {
   }
 
   // Write only when the content changed (generatedAt alone does not count)
-  const previous = await readPrevious();
   const changed = !previous || contentKey(previous) !== contentKey(file);
   if (changed) await Bun.write(CATALOG_PATH, text);
+  await Bun.write(STATE_PATH, `${JSON.stringify({ gone: Object.fromEntries(sortedEntries(gone)) }, null, 2)}\n`);
+  held.sort((a, b) => byText(b.released ?? "", a.released ?? "") || byText(a.ref, b.ref));
+  await Bun.write(REPORT_PATH, `${JSON.stringify({ held }, null, 2)}\n`);
   if (!(await Bun.file(INDEX_PATH).exists())) await Bun.write(INDEX_PATH, INDEX_HTML);
 
   const piAi: { version?: string } = await Bun.file(PI_AI_PACKAGE_PATH).json();
@@ -340,8 +449,9 @@ async function main(): Promise<void> {
   const modelCount = Object.values(providers).reduce((sum, provider) => sum + provider.models.length, 0);
   console.log(`pi-ai ${piAi.version ?? "unknown"}: ${stats.bundled} bundled chat models`);
   console.log(
-    `models.dev: +${stats.added} models, skipped ${stats.skipped.mixedProtocol} (mixed protocol or base URL) and ${stats.skipped.incomplete} (incomplete)`,
+    `models.dev: +${stats.added} models, held ${stats.held}, skipped ${notChat.size} (no text output or tools) and ${stats.incomplete} (incomplete)`,
   );
+  console.log(`gone from both sources, still listed as deprecated: ${stats.gone}`);
   console.log(`overrides: ${stats.patches} patches, ${stats.aliases} aliases, ${stats.retired} retired`);
   console.log(`catalog: ${providerCount} providers, ${modelCount} models`);
   console.log(changed ? `wrote ${CATALOG_PATH} (${text.length} bytes)` : "unchanged");
