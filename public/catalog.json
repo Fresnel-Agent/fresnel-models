@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "minClient": 1,
-  "generatedAt": "2026-12-23T11:29:36.210Z",
+  "generatedAt": "2026-12-24T11:29:27.721Z",
   "providers": {
     "amazon-bedrock": {
       "models": [
@@ -14807,9 +14807,9 @@
             "image"
           ],
           "cost": {
-            "input": 0.25,
-            "output": 0.8,
-            "cacheRead": 0.05,
+            "input": 0.126,
+            "output": 0.252,
+            "cacheRead": 0.0027,
             "cacheWrite": 0
           },
           "contextWindow": 1048576,
@@ -15175,9 +15175,9 @@
             "image"
           ],
           "cost": {
-            "input": 0.04,
-            "output": 0.08,
-            "cacheRead": 0.034,
+            "input": 0.02,
+            "output": 0.1,
+            "cacheRead": 0.018,
             "cacheWrite": 0
           },
           "contextWindow": 1048576,
@@ -15818,9 +15818,9 @@
             "image"
           ],
           "cost": {
-            "input": 0.93,
-            "output": 5.05,
-            "cacheRead": 0.071,
+            "input": 0.95,
+            "output": 4.96,
+            "cacheRead": 0.082,
             "cacheWrite": 0
           },
           "contextWindow": 1048576,
@@ -15872,9 +15872,9 @@
             "text"
           ],
           "cost": {
-            "input": 0.3,
-            "output": 1.2,
-            "cacheRead": 0.06,
+            "input": 0.25,
+            "output": 2,
+            "cacheRead": 0.1,
             "cacheWrite": 0
           },
           "contextWindow": 262144,
@@ -16130,9 +16130,9 @@
             "image"
           ],
           "cost": {
-            "input": 0.0195,
-            "output": 0.07175,
-            "cacheRead": 0.001025,
+            "input": 0.035,
+            "output": 0.1405,
+            "cacheRead": 0.0015,
             "cacheWrite": 0
           },
           "contextWindow": 1048576,
@@ -16214,7 +16214,7 @@
           "cost": {
             "input": 0.06,
             "output": 0.24,
-            "cacheRead": 0.01,
+            "cacheRead": 0.012,
             "cacheWrite": 0
           },
           "contextWindow": 1048576,
@@ -16564,6 +16564,24 @@
             "xhigh": null,
             "max": "max"
           }
+        },
+        {
+          "id": "zai-org/GLM-5.4",
+          "name": "GLM-5.4",
+          "api": "openai-completions",
+          "baseUrl": "https://router.huggingface.co/v1",
+          "reasoning": true,
+          "input": [
+            "text"
+          ],
+          "cost": {
+            "input": 1.2,
+            "output": 4,
+            "cacheRead": 0.22,
+            "cacheWrite": 0
+          },
+          "contextWindow": 1048576,
+          "maxTokens": 131072
         }
       ]
     },
