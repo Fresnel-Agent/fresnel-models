@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "minClient": 1,
-  "generatedAt": "2026-12-23T05:32:26.917Z",
+  "generatedAt": "2026-12-25T11:32:43.612Z",
   "modelDataAt": "2026-12-21T22:00:08.926Z",
   "providers": {
     "amazon-bedrock": {
@@ -29266,7 +29266,8 @@
             "high": "high",
             "xhigh": null,
             "max": "max"
-          }
+          },
+          "deprecated": true
         }
       ]
     },
@@ -30628,7 +30629,8 @@
             "high": "high",
             "xhigh": null,
             "max": "max"
-          }
+          },
+          "deprecated": true
         }
       ]
     },
@@ -33284,7 +33286,8 @@
             "high": "high",
             "xhigh": null,
             "max": "max"
-          }
+          },
+          "deprecated": true
         },
         {
           "id": "google/gemini-2.5-flash",
@@ -42146,7 +42149,8 @@
             "high": null,
             "xhigh": "xhigh",
             "max": null
-          }
+          },
+          "deprecated": true
         },
         {
           "id": "qwen/qwen3.8-27b",
@@ -43359,8 +43363,7 @@
             "high": "high",
             "xhigh": null,
             "max": "max"
-          },
-          "deprecated": true
+          }
         },
         {
           "id": "thinkingmachines/inkling-small:batch",
@@ -44694,8 +44697,7 @@
             "high": "high",
             "xhigh": null,
             "max": "max"
-          },
-          "deprecated": true
+          }
         },
         {
           "id": "z-ai/glm-5.3:tee",
