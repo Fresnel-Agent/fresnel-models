@@ -9,7 +9,7 @@
     "check-clients": "bun scripts/check-clients.ts"
   },
   "dependencies": {
-    "@earendil-works/pi-ai": "1.11.0",
+    "@earendil-works/pi-ai": "1.12.0",
     "pi-ai-1.7": "npm:@earendil-works/pi-ai@1.7.0",
     "typebox": "1.3.27"
   }
