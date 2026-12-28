@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "minClient": 1,
-  "generatedAt": "2026-12-26T10:59:21.977Z",
+  "generatedAt": "2026-12-28T13:09:30.599Z",
   "modelDataAt": "2026-12-25T18:31:49.425Z",
   "providers": {
     "amazon-bedrock": {
@@ -10982,7 +10982,8 @@
             "medium": null,
             "high": "high",
             "max": "max"
-          }
+          },
+          "deprecated": true
         },
         {
           "id": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
@@ -35570,7 +35571,8 @@
             "thinkingFormat": "openrouter",
             "supportsStrictMode": true,
             "sendSessionAffinityHeaders": true
-          }
+          },
+          "deprecated": true
         },
         {
           "id": "inclusionai/lingsante-3.1-air-vl",
