@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "minClient": 1,
-  "generatedAt": "2026-12-28T13:09:30.599Z",
+  "generatedAt": "2026-12-29T12:34:46.060Z",
   "modelDataAt": "2026-12-25T18:31:49.425Z",
   "providers": {
     "amazon-bedrock": {
@@ -34042,8 +34042,7 @@
           },
           "thinkingLevelMap": {
             "off": null
-          },
-          "deprecated": true
+          }
         },
         {
           "id": "google/gemini-2.5-pro:batch",
@@ -34231,8 +34230,7 @@
             "high": "high",
             "xhigh": null,
             "max": null
-          },
-          "deprecated": true
+          }
         },
         {
           "id": "google/gemini-3.1-flash-lite:batch",
