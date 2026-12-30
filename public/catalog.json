@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "minClient": 1,
-  "generatedAt": "2026-12-29T12:34:46.060Z",
+  "generatedAt": "2026-12-30T11:54:24.055Z",
   "modelDataAt": "2026-12-25T18:31:49.425Z",
   "providers": {
     "amazon-bedrock": {
@@ -32412,7 +32412,8 @@
             "cacheWrite": 3.75
           },
           "contextWindow": 1000000,
-          "maxTokens": 64000
+          "maxTokens": 64000,
+          "deprecated": true
         },
         {
           "id": "anthropic/claude-sonnet-4.5:batch",
