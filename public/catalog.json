@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "minClient": 1,
-  "generatedAt": "2026-12-30T11:54:24.055Z",
+  "generatedAt": "2026-12-31T12:21:13.564Z",
   "modelDataAt": "2026-12-25T18:31:49.425Z",
   "providers": {
     "amazon-bedrock": {
@@ -27613,7 +27613,8 @@
             "high": "high",
             "xhigh": null,
             "max": "max"
-          }
+          },
+          "deprecated": true
         },
         {
           "id": "glm-5.3-flash",
@@ -28900,7 +28901,8 @@
             "high": "high",
             "xhigh": null,
             "max": "max"
-          }
+          },
+          "deprecated": true
         },
         {
           "id": "longcat-2.5-preview-free",
@@ -30057,7 +30059,8 @@
             "high": "high",
             "xhigh": null,
             "max": "max"
-          }
+          },
+          "deprecated": true
         },
         {
           "id": "glm-5.3-flash",
@@ -30508,7 +30511,8 @@
             "high": "high",
             "xhigh": null,
             "max": "max"
-          }
+          },
+          "deprecated": true
         },
         {
           "id": "kimi-k3.2-flash",
