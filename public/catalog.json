@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "minClient": 1,
-  "generatedAt": "2027-01-01T12:50:30.032Z",
+  "generatedAt": "2027-01-02T11:30:08.085Z",
   "modelDataAt": "2026-12-25T18:31:49.425Z",
   "providers": {
     "amazon-bedrock": {
@@ -44308,40 +44308,6 @@
             "xhigh": "xhigh",
             "max": "max"
           }
-        },
-        {
-          "id": "upstage/solar-mini4",
-          "name": "Upstage: Solar Mini 4",
-          "api": "openai-completions",
-          "baseUrl": "https://openrouter.ai/api/v1",
-          "reasoning": true,
-          "input": [
-            "text"
-          ],
-          "cost": {
-            "input": 0.05,
-            "output": 0.2,
-            "cacheRead": 0.005,
-            "cacheWrite": 0
-          },
-          "contextWindow": 524288,
-          "maxTokens": 131072,
-          "compat": {
-            "supportsDeveloperRole": false,
-            "thinkingFormat": "openrouter",
-            "supportsStrictMode": true,
-            "sendSessionAffinityHeaders": true
-          },
-          "thinkingLevelMap": {
-            "off": "none",
-            "minimal": "minimal",
-            "low": "low",
-            "medium": "medium",
-            "high": "high",
-            "xhigh": "xhigh",
-            "max": "max"
-          },
-          "deprecated": true
         },
         {
           "id": "upstage/solar-pro-3",
